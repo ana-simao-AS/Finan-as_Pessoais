@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Finanças Pessoais</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Gestor de Finanças Pessoais</h1>
+    
+    <div class="summary">
+        <h2>Resumo</h2>
+        <p>Total de Ganhos: <span id="total-income">0.00 €</span></p>
+        <p>Total de Gastos: <span id="total-expenses">0.00 €</span></p>
+        <p>Saldo: <span id="balance">0.00 €</span></p>
+        <button id="reset-btn" class="reset-button">🔄 Limpar Dados</button>
+    </div>
+    
+    <div class="forms">
+        <div class="form-section">
+            <h3>Adicionar Ganho</h3>
+            <form id="income-form">
+                <input type="number" id="income-amount" placeholder="Valor (€)" required>
+                <input type="text" id="income-description" placeholder="Descrição" required>
+                <button type="submit">Adicionar Ganho</button>
+            </form>
+        </div>
+        
+        <div class="form-section">
+            <h3>Adicionar Gasto</h3>
+            <form id="expense-form">
+                <input type="number" id="expense-amount" placeholder="Valor (€)" required>
+                <select id="expense-category" required>
+                    <option value="">Selecionar Categoria</option>
+                    <option value="Alimentação">Alimentação</option>
+                    <option value="Transporte">Transporte</option>
+                    <option value="Entretenimento">Entretenimento</option>
+                    <option value="Saúde">Saúde</option>
+                    <option value="Outros">Outros</option>
+                </select>
+                <input type="text" id="expense-description" placeholder="Descrição" required>
+                <button type="submit">Adicionar Gasto</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="lists">
+        <div class="list-section">
+            <h3>Ganhos</h3>
+            <ul id="income-list"></ul>
+        </div>
+        
+        <div class="list-section">
+            <h3>Gastos</h3>
+            <ul id="expense-list"></ul>
+        </div>
+    </div>
+    
+    <div class="charts">
+        <h3>Gráficos de Gastos por Categoria</h3>
+        <canvas id="expense-chart"></canvas>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
